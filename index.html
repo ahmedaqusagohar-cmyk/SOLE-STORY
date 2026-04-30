@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SOLE STORY | Sneaker Culture India | Lo-fi Beats</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        /* Light Mode Override */
+        body.light {
+            background-color: #f4f4f6;
+            color: #111;
+        }
+
+        body.light .card, body.light .brand-card, body.light .trend-card, body.light .gallery-item {
+            background: #ffffff;
+            color: #111;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        body.light footer {
+            background: #eaeef3;
+            color: #111;
+        }
+
+        body.light .nav-links a, body.light .footer-links a {
+            color: #111;
+        }
+
+        body.light .hype-meter {
+            background: #ddd;
+        }
+
+        /* Neon & typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .neon-text {
+            color: #0affb5;
+            text-shadow: 0 0 5px #0affb5, 0 0 10px #0affb5;
+        }
+
+        .neon-blue {
+            color: #0af;
+            text-shadow: 0 0 4px #0af;
+        }
+
+        /* smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* scroll animations (reveal) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1), transform 0.8s ease;
+        }
+
+        .fade-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* layout */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        body.light section {
+            border-bottom-color: rgba(0,0,0,0.05);
+        }
+
+        /* navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(12px);
+            background: rgba(10,10,10,0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        body.light nav {
+            background: rgba(244,244,246,0.85);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0affb5, #0af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #eee;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        body.light .nav-links a {
+            color: #111;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #0affb5;
+        }
+
+        /* hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 20% 30%, #0a0f0e, #030303);
+        }
+
+        body.light .hero {
+            background: radial-gradient(circle at 20% 30%, #eef2f5, #fff);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 1rem 0 2rem;
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background: #0affb5;
+            border: none;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0a0a0a;
+            box-shadow: 0 0 8px #0affb5;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            background: #0af;
+            box-shadow: 0 0 15px #0af;
+        }
+
+        /* card grid */
+        .brand-grid, .trending-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .brand-card, .trend-card, .gallery-item {
+            background: #121212;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(10,255,181,0.2);
+        }
+
+        .brand-card:hover, .trend-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 20px 35px rgba(10,255,181,0.2);
+            border-color: #0affb5;
+        }
+
+        .brand-logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .brand-card h3 {
+            font-size: 1.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .popular-models {
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            color: #aaa;
+        }
+
+        body.light .popular-models {
+            color: #444;
+        }
+
+        /* trending sneakers */
+        .trend-card {
+            text-align: center;
+        }
+
+        .sneaker-img {
+            width: 100%;
+            aspect-ratio: 1 / 0.9;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+        }
+
+        .trend-card:hover .sneaker-img {
+            transform: rotateY(12deg) scale(1.05);
+        }
+
+        .price {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem;
+            color: #0affb5;
+        }
+
+        .hype-meter {
+            background: #2a2a2a;
+            border-radius: 20px;
+            height: 8px;
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .hype-fill {
+            background: #ff3366;
+            height: 8px;
+            border-radius: 20px;
+        }
+
+        /* gallery */
+        .gallery-item {
+            padding: 0;
+            overflow: hidden;
+            border-radius: 24px;
+            aspect-ratio: 4 / 3;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, #000, transparent);
+            width: 100%;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #030303;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .social-icons a {
+            color: #0affb5;
+            font-size: 1.6rem;
+            margin: 0 0.8rem;
+            transition: 0.2s;
+        }
+
+        .newsletter {
+            margin: 2rem 0;
+        }
+
+        .newsletter input {
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            border: none;
+            background: #1f1f1f;
+            color: white;
+            width: 260px;
+        }
+
+        .btn-sub {
+            background: #0affb5;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Audio player - functional lo-fi */
+        .audio-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: 8px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            border: 1px solid #0affb5;
+            box-shadow: 0 0 12px rgba(10,255,181,0.3);
+            font-family: monospace;
+        }
+        .audio-player button {
+            background: none;
+            border: none;
+            color: #0affb5;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .audio-player button:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 5px #0affb5;
+        }
+        .beat-indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0affb5;
+            display: inline-block;
+            animation: pulseBeat 1s infinite;
+        }
+        @keyframes pulseBeat {
+            0% { opacity: 0.3; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+        @media (max-width: 800px) {
+            .hero h1 { font-size: 2.5rem; }
+            .container { padding: 0 1.2rem; }
+            .nav-links { gap: 1rem; }
+            .audio-player { padding: 5px 12px; bottom: 15px; right: 15px;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SOLE✦STORY</div>
+    <div class="nav-links">
+        <a href="#trending-kicks">🔥 Trends</a>
+        <a href="#status-symbol">📈 Hype</a>
+        <a href="#gallery-street">👟 Gallery</a>
+        <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container hero-content fade-up">
+        <h1>Sneaker Culture <span class="neon-text">in India</span></h1>
+        <p>From streets of Mumbai to global hype drops — the revolution of kicks, identity, and urban energy.</p>
+        <button class="btn-primary" id="exploreBtn">Explore Trends →</button>
+    </div>
+    <div style="position: absolute; right: 5%; bottom: 10%; opacity: 0.15; pointer-events: none; font-size: 8rem;">👟🔥</div>
+</section>
+
+<!-- 2. Sneaker Craze in India -->
+<section>
+    <div class="container fade-up">
+        <h2 class="neon-blue" style="font-size: 2.8rem;">⚡ Sneaker Craze in India</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+            <div style="flex:1; min-width: 220px;">
+                <p style="font-size: 1.1rem; line-height: 1.5;">From the early 2010s when <strong>Air Jordan</strong> sightings were rare, to 2024 where limited drops sell out in minutes — India's sneaker culture exploded with streetwear fashion, fueled by Instagram & basketball fandom. Gen Z now sees sneakers as wearable art.</p>
+                <p style="margin-top: 1rem;">Celebrities like <span class="neon-text">Ranveer Singh</span> & global icons, plus rising hip-hop collectives, turned footwear into a status language. Resale markets buzz with hype around every <strong>Yeezy, Dunk, and Air Force 1 drop.</strong></p>
+            </div>
+            <div style="flex:1; background: rgba(10,255,181,0.05); border-radius: 32px; padding: 1.8rem;">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color:#0affb5;"></i>
+                <h3>+320% Growth</h3>
+                <p>Indian sneaker resale market growth (2021-2024) — Sneaker Con India, Culture Circles, Mainstreet marketplace.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Popular Foreign Brands in India (Cards) -->
+<section>
+    <div class="container fade-up">
+        <h2 class="neon-blue" style="font-size: 2.8rem;">🌍 Global Giants, Desi Streets</h2>
+        <div class="brand-grid" id="brandGrid"></div>
+    </div>
+</section>
+
+<!-- 4. Trending Sneakers Section -->
+<section id="trending-kicks">
+    <div class="container fade-up">
+        <h2 class="neon-blue" style="font-size: 2.8rem;">📈 Top Trending Kicks in India</h2>
+        <div class="trending-grid" id="trendingShoes"></div>
+    </div>
+</section>
+
+<!-- 5. Why Sneakers Are a Status Symbol -->
+<section id="status-symbol">
+    <div class="container fade-up">
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+            <div style="flex: 1.2;">
+                <h2 style="font-size: 2.5rem;">👑 Beyond Fashion — <span class="neon-text">Identity & Hype</span></h2>
+                <p style="margin: 1rem 0; font-size: 1.1rem;">Sneakers today are the ultimate cultural currency. In India, exclusive collaborations, limited-edition numbers, and the thrill of raffles create a status symbol that shouts: <strong>I belong to the culture.</strong></p>
+                <p>From the queues at <strong>VegNonVeg, Superkicks, Limited Edt</strong> to online SNKRS madness — youth proudly flex their kicks to reflect personal style and social belonging. The 'W' (win) on a hyped drop is electrifying.</p>
+                <div class="hype-meter" style="margin: 2rem 0; max-width: 80%;"><div class="hype-fill" style="width: 98%; background:#0affb5;"></div></div>
+                <p class="neon-text">🔥 “Hype drops define generations - scarcity creates obsession.”</p>
+            </div>
+            <div style="flex: 0.8; text-align: center; background: #111; border-radius: 28px; padding: 1rem;">
+                <i class="fas fa-crown" style="font-size: 4rem; color:#ffd966;"></i>
+                <p style="margin-top: 1rem;">Resale value of <strong>Travis Scott Jordan 1 Low</strong> in Mumbai: ₹1,20,000+</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. India Street Style Gallery -->
+<section id="gallery-street">
+    <div class="container fade-up">
+        <h2 class="neon-blue" style="font-size: 2.8rem;">📸 India Street Style Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p style="font-size: 1.4rem; font-weight: 600;">“Sneaker culture is more than fashion — it’s identity.”</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+        <div class="newsletter">
+            <input type="email" placeholder="Your email for exclusive drops" id="newsEmail">
+            <button class="btn-sub" id="newsBtn">Subscribe</button>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.6;">© 2025 SOLE STORY — celebrating sneaker energy across India.</p>
+    </div>
+</footer>
+
+<!-- Functional Lo-Fi Beat Player (Real Web Audio API with drum loop & chill pad) -->
+<div class="audio-player" id="audioWidget">
+    <button id="playAudioBtn"><i class="fas fa-play"></i></button>
+    <span style="font-size: 0.8rem; letter-spacing: 1px;">🎧 lo-fi cruise</span>
+    <span id="beatLiveDot" class="beat-indicator" style="display: none;"></span>
+</div>
+
+<script>
+    // ---------- REAL LOFI BEAT ENGINE (Web Audio) ----------
+    let audioContext = null;
+    let isBeatPlaying = false;
+    let currentSources = []; // store oscillators, gain nodes
+    let drumInterval = null;
+    let melodyInterval = null;
+    let bassInterval = null;
+    let compressorNode = null;
+    let reverbNode = null;
+    
+    // Function to create a lo-fi beat: chill kick + snare pattern, soft sub bass, simple pad chord
+    function initAndPlayLoFi() {
+        if (audioContext && isBeatPlaying) {
+            stopLoFiBeat();
+            return;
+        }
+        if (audioContext && audioContext.state === 'closed') {
+            audioContext = null;
+        }
+        if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        if (audioContext.state === 'suspended') {
+            audioContext.resume().then(() => {
+                startBeatSequence();
+            });
+        } else {
+            startBeatSequence();
+        }
+    }
+    
+    function startBeatSequence() {
+        if (isBeatPlaying) return;
+        isBeatPlaying = true;
+        const ctx = audioContext;
+        const now = ctx.currentTime;
+        
+        // Master gain + compression for lofi warmth
+        const masterGain = ctx.createGain();
+        masterGain.gain.value = 0.55;
+        masterGain.connect(ctx.destination);
+        
+        // simple lowpass filter for muffled feel
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 2800;
+        filter.Q.value = 1.2;
+        masterGain.connect(filter);
+        filter.connect(ctx.destination);
+        
+        // bass synth (subby sine)
+        let bassGain = ctx.createGain();
+        bassGain.gain.value = 0.25;
+        bassGain.connect(masterGain);
+        
+        // melody pad: sine wave chords
+        let leadGain = ctx.createGain();
+        leadGain.gain.value = 0.18;
+        leadGain.connect(masterGain);
+        
+        // percussive hits (noise for snare & hihat)
+        function playKick(time) {
+            const osc = ctx.createOscillator();
+            const gainK = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 80;
+            gainK.gain.value = 0.35;
+            osc.connect(gainK);
+            gainK.connect(masterGain);
+            osc.start(time);
+            gainK.gain.exponentialRampToValueAtTime(0.0001, time + 0.4);
+            osc.stop(time + 0.4);
+        }
+        
+        function playSnare(time) {
+            const noise = ctx.createBufferSource();
+            const bufferSize = ctx.sampleRate * 0.2;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+            noise.buffer = buffer;
+            const snareGain = ctx.createGain();
+            snareGain.gain.value = 0.2;
+            noise.connect(snareGain);
+            snareGain.connect(masterGain);
+            noise.start(time);
+            snareGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.3);
+            noise.stop(time + 0.3);
+        }
+        
+        function playHiHat(time, level = 0.12) {
+            const noise = ctx.createBufferSource();
+            const bufferSize = ctx.sampleRate * 0.1;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+            noise.buffer = buffer;
+            const hatGain = ctx.createGain();
+            hatGain.gain.value = level;
+            noise.connect(hatGain);
+            hatGain.connect(masterGain);
+            noise.start(time);
+            hatGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.15);
+            noise.stop(time + 0.15);
+        }
+        
+        // Bassline simple pattern (C, E, G, A)
+        let bassStep = 0;
+        const bassNotes = [82.4, 103.8, 98.0, 110.0]; // E2, G2, slightly adjust
+        bassInterval = setInterval(() => {
+            if (!isBeatPlaying) return;
+            const now = ctx.currentTime;
+            const oscB = ctx.createOscillator();
+            oscB.type = 'triangle';
+            oscB.frequency.value = bassNotes[bassStep % bassNotes.length];
+            const bGain = ctx.createGain();
+            bGain.gain.value = 0.22;
+            oscB.connect(bGain);
+            bGain.connect(bassGain);
+            oscB.start(now);
+            bGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+            oscB.stop(now + 0.6);
+            bassStep++;
+        }, 1100);
+        
+        // Melody / lo-fi chord progression (simple)
+        let melodyStep = 0;
+        const chords = [261.63, 329.63, 392.00, 293.66]; // C4, E4, G4, D4
+        melodyInterval = setInterval(() => {
+            if (!isBeatPlaying) return;
+            const now = ctx.currentTime;
+            const oscM = ctx.createOscillator();
+            oscM.type = 'sine';
+            oscM.frequency.value = chords[melodyStep % chords.length];
+            const mGain = ctx.createGain();
+            mGain.gain.value = 0.13;
+            oscM.connect(mGain);
+            mGain.connect(leadGain);
+            oscM.start(now);
+            mGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+            oscM.stop(now + 1.2);
+            melodyStep++;
+        }, 1400);
+        
+        // Drum pattern: every 0.5 sec (120bpm)
+        let beatCounter = 0;
+        drumInterval = setInterval(() => {
+            if (!isBeatPlaying) return;
+            const now = ctx.currentTime;
+            // kick on 1 & 3
+            if (beatCounter % 2 === 0) playKick(now);
+            // snare on 2 & 4
+            if (beatCounter % 2 === 1) playSnare(now);
+            // hihats 8th notes: every half interval
+            playHiHat(now, 0.07);
+            if (beatCounter % 1 === 0) playHiHat(now + 0.25, 0.05);
+            beatCounter = (beatCounter + 1) % 4;
+        }, 500);
+        
+        // visual beat indicator
+        const dot = document.getElementById('beatLiveDot');
+        if (dot) dot.style.display = 'inline-block';
+        const playBtn = document.getElementById('playAudioBtn');
+        if (playBtn) playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    }
+    
+    function stopLoFiBeat() {
+        if (drumInterval) { clearInterval(drumInterval); drumInterval = null; }
+        if (melodyInterval) { clearInterval(melodyInterval); melodyInterval = null; }
+        if (bassInterval) { clearInterval(bassInterval); bassInterval = null; }
+        if (audioContext) {
+            audioContext.close().catch(e=>console.log);
+            audioContext = null;
+        }
+        isBeatPlaying = false;
+        const dot = document.getElementById('beatLiveDot');
+        if (dot) dot.style.display = 'none';
+        const playBtn = document.getElementById('playAudioBtn');
+        if (playBtn) playBtn.innerHTML = '<i class="fas fa-play"></i>';
+    }
+    
+    // attach event to lo-fi button
+    const playAudioBtn = document.getElementById('playAudioBtn');
+    playAudioBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (isBeatPlaying) {
+            stopLoFiBeat();
+        } else {
+            initAndPlayLoFi();
+        }
+    });
+    
+    // Clean up on page unload just in case
+    window.addEventListener('beforeunload', () => {
+        if (drumInterval) clearInterval(drumInterval);
+        if (melodyInterval) clearInterval(melodyInterval);
+        if (bassInterval) clearInterval(bassInterval);
+        if (audioContext) audioContext.close();
+    });
+    
+    // ---------- RENDER CONTENT ----------
+    const brands = [
+        { name: "Nike", logo: "NIKE", desc: "Global leader with iconic Air Max & Dunk Low", models: "Air Jordan 1 Mid, Dunk Low Panda, Air Force 1" },
+        { name: "Adidas", logo: "ADIDAS", desc: "Boost comfort & Yeezy craze", models: "Yeezy 350, Samba, Ultraboost" },
+        { name: "Puma", logo: "PUMA", desc: "Basketball revival & street classics", models: "Puma Suede, RS-X, MB.02" },
+        { name: "Jordan Brand", logo: "JORDAN", desc: "Icon of hype & heritage", models: "Air Jordan 1 Retro High, AJ4, AJ11" },
+        { name: "New Balance", logo: "NB", desc: "Dad shoe chic & premium comfort", models: "NB 550, 2002R, 990v5" },
+        { name: "Converse", logo: "CONVERSE", desc: "Chuck Taylor legacy & collabs", models: "Chuck 70, Run Star Hike" }
+    ];
+
+    const trendingSneakers = [
+        { name: "Air Jordan 1 High 'Lost & Found'", price: "₹28,000 - ₹45,000", hype: 96, img: "https://placehold.co/400x300/1e1e2f/0affb5?text=AJ1+CHI&font=montserrat", popularity: "Legendary hype" },
+        { name: "Yeezy Boost 350 V2 'Onyx'", price: "₹24,000 - ₹38,000", hype: 89, img: "https://placehold.co/400x300/1e1e2f/0af?text=YEEZY+350&font=montserrat", popularity: "Street staple" },
+        { name: "Nike Air Force 1 'White'", price: "₹8,999 - ₹12,000", hype: 92, img: "https://placehold.co/400x300/1e1e2f/ffffff?text=AF1+WHITE&font=montserrat", popularity: "Classic essential" },
+        { name: "New Balance 550 'White Navy'", price: "₹12,500 - ₹18,000", hype: 84, img: "https://placehold.co/400x300/1e1e2f/0affb5?text=NB+550&font=montserrat", popularity: "Vintage wave" }
+    ];
+
+    const galleryImages = [
+        { alt: "Mumbai street style with Jordans", img: "https://placehold.co/600x400/222/0affb5?text=STYLE+1+MUMBAI&font=montserrat" },
+        { alt: "Delhi sneakerhead with Yeezy", img: "https://placehold.co/600x400/222/0af?text=DELHI+SNEAKERHEAD&font=montserrat" },
+        { alt: "Bangalore crew in Nike Dunks", img: "https://placehold.co/600x400/222/ff44aa?text=BANGALORE+DUNKS&font=montserrat" },
+        { alt: "Kolkata vintage Air Max", img: "https://placehold.co/600x400/222/ffffff?text=KOLKATA+AIR+MAX&font=montserrat" }
+    ];
+
+    function renderBrands() {
+        const container = document.getElementById('brandGrid');
+        container.innerHTML = brands.map(b => `
+            <div class="brand-card">
+                <div class="brand-logo neon-text">${b.logo}</div>
+                <h3>${b.name}</h3>
+                <p>${b.desc}</p>
+                <div class="popular-models"><i class="fas fa-shoe-prints"></i> ${b.models}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderTrending() {
+        const container = document.getElementById('trendingShoes');
+        container.innerHTML = trendingSneakers.map(s => `
+            <div class="trend-card">
+                <img src="${s.img}" class="sneaker-img" alt="${s.name}">
+                <h3>${s.name}</h3>
+                <div class="price">💰 ${s.price}</div>
+                <div>🔥 Hype Level ${s.hype}%</div>
+                <div class="hype-meter"><div class="hype-fill" style="width: ${s.hype}%;"></div></div>
+                <div><i class="fas fa-chart-simple"></i> ${s.popularity}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderGallery() {
+        const container = document.getElementById('galleryGrid');
+        container.innerHTML = galleryImages.map(g => `
+            <div class="gallery-item">
+                <img src="${g.img}" alt="${g.alt}">
+                <div class="gallery-caption">📸 ${g.alt}</div>
+            </div>
+        `).join('');
+    }
+
+    // Intersection Observer for scroll reveals
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        const icon = themeBtn.querySelector('i');
+        if (document.body.classList.contains('light')) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+    });
+
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+        const trendSection = document.getElementById('trending-kicks');
+        if (trendSection) trendSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('newsBtn').addEventListener('click', () => {
+        const email = document.getElementById('newsEmail').value;
+        if (email.includes('@') && email.includes('.')) alert(`🔥 Thanks ${email}! You're now part of the Sole Story fam.`);
+        else alert("Enter a valid email to get exclusive sneaker drops 🔥");
+    });
+
+    renderBrands();
+    renderTrending();
+    renderGallery();
+
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('revealed');
+        });
+    });
+</script>
+</body>
+</html>
